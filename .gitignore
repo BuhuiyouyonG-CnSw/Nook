@@ -1,0 +1,34 @@
+# 核心配置文件（如果放在 public 外，可以不忽略，但建议不提交）
+/core/config.php
+
+# Composer 依赖
+/vendor/
+
+# 日志文件
+*.log
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# IDE 配置
+.idea/
+.vscode/
+*.sublime-*
+
+# 上传文件（如果使用本地存储）
+/uploads/
+
+# 环境变量文件
+.env
+.env.local
+.env.*.local
+
+# 测试与缓存
+/.phpunit.cache/
+/cache/
+/temp/
+
+# 构建产物
+/build/
+/dist/

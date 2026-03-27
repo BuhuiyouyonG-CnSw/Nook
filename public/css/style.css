@@ -1,0 +1,7 @@
+/* 整个网站的背景 */
+body {background-image: url('../img/bg.jpg');   /* 图片路径 */
+    background-size: cover;                  /* 图片铺满整个屏幕 */
+    background-repeat: no-repeat;            /* 不平铺 */
+    background-attachment: fixed;            /* 滚动时背景不动 */
+    background-position: center center;      /* 图片居中显示 */
+}
