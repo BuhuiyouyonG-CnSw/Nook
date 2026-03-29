@@ -12,13 +12,16 @@ $stmt = $pdo->prepare('SELECT * FROM posts WHERE id = ?');
 $stmt->execute([$id]);
 $post = $stmt->fetch();
 
-if (!$post) {
-    echo '<p>文章不存在</p>';
-}else{
-    echo '<h2>' . htmlspecialchars($post['title']) . '</h2>';
-    echo '<p>' . htmlspecialchars($post['content']) . '</p>';
-    echo '<small>发布日期：' .$post['created_at'] . '</small>';
-}
+if (!$post): ?>
+    <div class="empty-state">
+        <p>文章不存在</p>
+    </div>
+<?php else: ?>
+    <article class="post-detail">
+        <h2><?= htmlspecialchars($post['title']) ?></h2>
+        <div class="post-meta">发布日期：<?= htmlspecialchars($post['created_at']) ?></div>
+        <div class="post-content"><?= htmlspecialchars($post['content']) ?></div>
+    </article>
+<?php endif; ?>
 
-//页脚
-include 'footer.php';
+<?php include 'footer.php';

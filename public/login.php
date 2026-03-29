@@ -49,22 +49,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-    <title>登录</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - MyBlog</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .login-box { background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+    </style>
 </head>
 <body>
-    <?php if ($timeout_msg): ?>
-        <p style="color:red"><?= htmlspecialchars($timeout_msg) ?></p>
-    <?php endif; ?>
-    <h2>登录</h2>
-    <?php if ($error): ?>
-        <p style="color:red"><?= htmlspecialchars($error) ?></p>
-    <?php endif; ?>
-    <form method="post">
-        <input type="text" name="username" placeholder="用户名"><br>
-        <input type="password" name="password" placeholder="密码"><br>
-        <button type="submit">登录</button>
-    </form>
+    <div class="login-box">
+        <h1 style="border: none; text-align: center; margin-bottom: 30px;">登录</h1>
+        <?php if ($timeout_msg): ?>
+            <p style="color: red; margin-bottom: 20px;"><?= htmlspecialchars($timeout_msg) ?></p>
+        <?php endif; ?>
+        <?php if ($error): ?>
+            <p style="color: red; margin-bottom: 20px;"><?= htmlspecialchars($error) ?></p>
+        <?php endif; ?>
+        <form method="post">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" name="username" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" name="password" id="password" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">登录</button>
+        </form>
+    </div>
 </body>
 </html>

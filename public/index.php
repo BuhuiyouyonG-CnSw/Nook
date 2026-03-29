@@ -13,20 +13,22 @@ include __DIR__ . '/header.php';
 <h1>我的博客</h1>
 
 <?php if (empty($posts)): ?>
-    <p>暂无文章，请稍后再来。</p>
+    <div class="empty-state">
+        <p>暂无文章，请稍后再来。</p>
+    </div>
 <?php else: ?>
     <?php foreach ($posts as $post): ?>
-        <article style="border-bottom: 1px solid #ccc; margin-bottom: 1rem; padding-bottom: 1rem;">
+        <article class="post-card">
             <h2>
                 <a href="post.php?id=<?= $post['id'] ?>">
                     <?= htmlspecialchars($post['title']) ?>
                 </a>
             </h2>
-            <small>发布于：<?= htmlspecialchars($post['created_at']) ?></small>
-            <p>
+            <div class="post-meta">发布于：<?= htmlspecialchars($post['created_at']) ?></div>
+            <p class="post-excerpt">
                 <?= htmlspecialchars(mb_substr($post['content'], 0, 200)) ?>
                 <?php if (mb_strlen($post['content']) > 200): ?>
-                    ... <a href="post.php?id=<?= $post['id'] ?>">阅读全文</a>
+                    ... <a href="post.php?id=<?= $post['id'] ?>" class="read-more">阅读全文</a>
                 <?php endif; ?>
             </p>
         </article>

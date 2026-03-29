@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf_token($token, 'new_post')) {
         die('无效的请求');
     }
-    
+
     $title = trim($_POST['title'] ?? '');
     $content = trim($_POST['content'] ?? '');
     if ($title === '' || $content === '') {
@@ -28,25 +28,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 include __DIR__ . '/header.php';
 ?>
 
-<h2>写新文章</h2>
+<h1>写新文章</h1>
 
 <?php if ($message): ?>
-    <p style="color: <?= strpos($message, '成功') !== false ? 'green' : 'red' ?>">
+    <p style="color: <?= strpos($message, '成功') !== false ? 'green' : 'red' ?>; margin-bottom: 20px;">
         <?= htmlspecialchars($message) ?>
     </p>
 <?php endif; ?>
 
 <form method="post">
     <input type="hidden" name="csrf_token" value="<?= generate_csrf_token('new_post') ?>">
-    <div>
-        <label>标题：</label><br>
-        <input type="text" name="title" style="width: 80%;" value="<?= htmlspecialchars($title ?? '') ?>">
+    <div class="form-group">
+        <label for="title">标题</label>
+        <input type="text" name="title" id="title" value="<?= htmlspecialchars($title ?? '') ?>" required>
     </div>
-    <div>
-        <label>内容：</label><br>
-        <textarea name="content" rows="10" style="width: 80%;"><?= htmlspecialchars($content ?? '') ?></textarea>
+    <div class="form-group">
+        <label for="content">内容</label>
+        <textarea name="content" id="content" rows="12" required><?= htmlspecialchars($content ?? '') ?></textarea>
     </div>
-    <button type="submit">发布</button>
+    <button type="submit" class="btn">发布文章</button>
 </form>
 
 <?php include __DIR__ . '/footer.php'; ?>
